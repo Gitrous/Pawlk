@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2e9e55">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pawlk">
 <title>Pawlk – Paseos para tu perro</title>
 <style>
 :root{--bg:#f4faf5;--card:#fff;--ink:#16301f;--mut:#5d7565;--pri:#2e9e55;--pri2:#1f7a41;--soft:#dff3e5;--line:#d3e6d9;--sea:#dcefe6;--land:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
@@ -21,6 +28,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 .rmap{width:100%;height:auto;margin-top:8px}.rbg{fill:var(--sea);stroke:var(--line)}.ph4{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px;margin-top:8px}.ph4 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
 .legal p,.legal li{font-size:14px}.legal mark{background:#ffe27a;color:#222;padding:0 3px;border-radius:4px}.legal h3{margin-top:0}
 #gate{position:fixed;inset:0;z-index:15;background:var(--bg);display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}.gbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:440px;width:100%}.ck{display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:14px;font-weight:500;color:var(--ink)}.ck input{width:auto;margin-top:3px}
+.pr3{display:flex;gap:6px;margin-top:10px}.pr3>div{flex:1;text-align:center;background:var(--soft);color:var(--pri2);border-radius:12px;padding:6px 2px}.pr3 small{display:block;font-size:11px;font-weight:700;opacity:.85}.pr3 b{font-size:21px;line-height:1.15}.pr3>div.mid{background:var(--pri);color:#fff}
 .sub2{display:flex;gap:6px;margin-bottom:12px}
 .badge{position:absolute;top:0;right:0;background:#e5484d;color:#fff;border-radius:10px;font-size:11px;padding:0 5px}
 main{max-width:1000px;margin:0 auto;padding:16px 16px 96px}
@@ -67,7 +75,7 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:
 <div class="modal" id="modal"><div id="mbody"></div></div>
 <div class="toast" id="toast"></div>
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
 <script>/* Pawlk · capa de datos para la web (Supabase). Reproduce la API que la app usa dentro de Claude. */
 (function(){
 var C=window.PAWLK_CONFIG||{},sb=null,session=null,started=false,reg=[],go,ready=new Promise(function(r){go=r});
@@ -76,10 +84,44 @@ var ES=/^es/i.test(navigator.language||'es'),T=ES?{
  s:'Falta configurar Pawlk',sx:'Abre config.js en tu repositorio y rellena SUPABASE_URL y SUPABASE_ANON_KEY (Supabase → Project Settings → API). Los pasos están en el README.',out:'Salir'}:{
  t:'Sign in to Pawlk',m:'We’ll email you a link. No passwords.',e:'Your email',b:'Email me the link',g:'Continue with Google',sent:'Done. Open the link we sent to {0} in this same browser.',err:'Could not send the link: ',
  s:'Pawlk is not configured yet',sx:'Open config.js in your repository and fill in SUPABASE_URL and SUPABASE_ANON_KEY (Supabase → Project Settings → API). Steps are in the README.',out:'Sign out'};
-function ov(h){var d=document.getElementById('pw-ov');if(!d){d=document.createElement('div');d.id='pw-ov';d.style.cssText='position:fixed;inset:0;z-index:100;background:var(--bg,#f4faf5);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,sans-serif';document.body.appendChild(d)}
- d.innerHTML=h?'<div style="background:var(--card,#fff);color:var(--ink,#16301f);border:1px solid var(--line,#d3e6d9);border-radius:20px;padding:24px;max-width:380px;width:100%;text-align:center"><div style="font-size:48px">🐾</div>'+h+'</div>':'';d.style.display=h?'flex':'none'}
+function ov(h,full){var d=document.getElementById('pw-ov');if(!d){d=document.createElement('div');d.id='pw-ov';document.body.appendChild(d)}
+ d.style.cssText=full?'position:fixed;inset:0;z-index:100;overflow:auto;background:var(--bg,#f4faf5);color:var(--ink,#16301f);font-family:system-ui,-apple-system,sans-serif':'position:fixed;inset:0;z-index:100;background:var(--bg,#f4faf5);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,sans-serif';
+ d.innerHTML=h?(full?h:'<div style="background:var(--card,#fff);color:var(--ink,#16301f);border:1px solid var(--line,#d3e6d9);border-radius:20px;padding:24px;max-width:380px;width:100%;text-align:center"><div style="font-size:48px">🐾</div>'+h+'</div>'):'';d.style.display=h?(full?'block':'flex'):'none'}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function login(){ov('<h2>'+T.t+'</h2><p style="color:var(--mut,#5d7565)">'+T.m+'</p><input id="pw-em" type="email" autocomplete="email" placeholder="'+T.e+'" style="width:100%;margin:8px 0;padding:10px;border-radius:10px;border:1px solid var(--line,#d3e6d9);font:inherit"><button id="pw-go" style="width:100%;padding:11px;border:0;border-radius:12px;background:var(--pri,#2e9e55);color:#fff;font:inherit;font-weight:700;cursor:pointer">'+T.b+'</button>'+(C.GOOGLE?'<button id="pw-gg" style="width:100%;margin-top:8px;padding:11px;border:1px solid var(--line,#d3e6d9);border-radius:12px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer">'+T.g+'</button>':'')+'<p id="pw-msg" style="font-size:13px;color:var(--mut,#5d7565)"></p>');
+var LP=ES?{n:'Entrar',h:'Paseos de perros entre vecinos',p:'Publica a tu perro con lo que pagas por 10, 30 o 60 minutos. Un vecino se ofrece y tú eliges.',b1:'Crear mi cuenta',b2:'Ver cómo funciona',tab:['Mapa','Mi perro','Favoritos'],ex:'Ejemplo',avail:'Disponible para paseo',
+ h2a:'Así funciona',s:[['1','Publica a tu perro','Fotos, fechas y el precio que pagas por 10, 30 o 60 minutos.'],['2','Recibe ofertas','Un vecino se ofrece a pasearlo y habláis por un chat cifrado.'],['3','Confirma y pasea','Aceptas el día y la hora. Al terminar recibes un parte con duración, fotos y recorrido.']],
+ h2b:'Tú pones el precio',pb:'Fijas lo que pagas por cada duración. Pawlk no gestiona los pagos: los acordáis entre vosotros.',min:'minutos',
+ h2c:'Pasea con confianza',c:[['Chats cifrados','Solo vosotros dos podéis leer los mensajes, las fechas y los precios.'],['Perfiles y valoraciones','Cada paseo termina con una valoración de ambas partes.'],['Marca de verificado','La concede el administrador tras comprobar a la persona.'],['Parte del paseo','Duración, fotos y recorrido, con un botón de «todo bien».']],
+ h2d:'Entra en Pawlk',pd:'Te enviamos un enlace al correo. Sin contraseñas.',legal:'Al entrar aceptas los',lt:'Términos',lp:'Privacidad',lr:'Normas'}:
+ {n:'Sign in',h:'Dog walks between neighbors',p:'Post your dog with what you pay for 10, 30 or 60 minutes. A neighbor offers and you choose.',b1:'Create my account',b2:'See how it works',tab:['Map','My dog','Favorites'],ex:'Example',avail:'Available for a walk',
+ h2a:'How it works',s:[['1','Post your dog','Photos, dates and what you pay for 10, 30 or 60 minutes.'],['2','Get offers','A neighbor offers to walk it and you talk in an encrypted chat.'],['3','Confirm and walk','You accept the day and time. Afterwards you get a report with duration, photos and route.']],
+ h2b:'You set the price',pb:'You decide what you pay for each length. Pawlk does not process payments: you agree on them between you.',min:'minutes',
+ h2c:'Walk with confidence',c:[['Encrypted chats','Only the two of you can read the messages, dates and prices.'],['Profiles and reviews','Every walk ends with a review from both sides.'],['Verified mark','Granted by the administrator after checking the person.'],['Walk report','Duration, photos and route, with an “all good” button.']],
+ h2d:'Sign in to Pawlk',pd:'We email you a link. No passwords.',legal:'By signing in you accept the',lt:'Terms',lp:'Privacy',lr:'Rules'};
+var LCSS='.pwl *{box-sizing:border-box}.pwl{line-height:1.5}.pwl .w{max-width:1100px;margin:0 auto;padding:0 24px}.pwl section{min-height:100svh;display:flex;align-items:center;padding:72px 0}.pwl section>.w{width:100%}.pwl section:nth-of-type(even){background:var(--card,#fff)}'
++'.pwl header{position:sticky;top:0;z-index:2;background:var(--card,#fff);border-bottom:1px solid var(--line,#d3e6d9)}.pwl header .w{display:flex;align-items:center;justify-content:space-between;height:60px}.pwl .logo{font-weight:800;font-size:20px;color:var(--pri,#2e9e55)}'
++'.pwl h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}.pwl h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;margin:0 0 28px;letter-spacing:-.01em}.pwl p{margin:0 0 18px;font-size:1.125rem;max-width:34em}'
++'.pwl .hero .w{display:grid;gap:40px;align-items:center}@media(min-width:900px){.pwl .hero .w{grid-template-columns:1.05fr .95fr}}.pwl .row{display:flex;gap:12px;flex-wrap:wrap}'
++'.pwl .b{display:inline-block;border:0;border-radius:14px;padding:14px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;background:var(--pri,#2e9e55);color:#fff;transition:transform .15s,background .15s}.pwl .b:hover{transform:translateY(-1px);background:var(--pri2,#1f7a41)}.pwl .b:active{transform:translateY(1px)}.pwl .b.alt{background:var(--soft,#dff3e5);color:var(--pri2,#1f7a41)}'
++'.pwl .ul{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .25s}.pwl .ul:hover{background-size:100% 1.5px}.pwl a:focus-visible,.pwl button:focus-visible,.pwl input:focus-visible{outline:3px solid var(--pri,#2e9e55);outline-offset:2px}'
++'.pwl .lift{transition:transform .2s,box-shadow .2s}.pwl .lift:hover{transform:translateY(-2px)}.pwl .fr{border:1px solid var(--line,#d3e6d9);border-radius:20px;background:var(--bg,#f4faf5);overflow:hidden}.pwl .fr .bar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:var(--card,#fff);border-bottom:1px solid var(--line,#d3e6d9);font-size:13px;color:var(--mut,#5d7565)}.pwl .fr .bar i{width:10px;height:10px;border-radius:50%;background:var(--line,#d3e6d9)}'
++'.pwl .tabs{display:flex;gap:6px;padding:12px 14px 0}.pwl .tabs span{padding:6px 12px;border-radius:16px;font-size:13px;font-weight:600;color:var(--mut,#5d7565)}.pwl .tabs span:first-child{background:var(--soft,#dff3e5);color:var(--pri2,#1f7a41)}'
++'.pwl .dg{display:grid;gap:12px;padding:12px 14px 16px}.pwl .dc{display:flex;gap:12px;background:var(--card,#fff);border:1px solid var(--line,#d3e6d9);border-radius:16px;padding:12px}.pwl .dc .ph{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--soft,#dff3e5),var(--pri,#2e9e55));display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}.pwl .dc div{font-size:13px;color:var(--mut,#5d7565)}.pwl .dc b{font-size:16px;color:var(--ink,#16301f)}.pwl .dc .pr3{margin-top:8px}.pwl .dc .pr3 b{font-size:17px}'
++'.pwl .st{display:grid;gap:16px}@media(min-width:900px){.pwl .st{grid-template-columns:repeat(3,1fr)}}.pwl .cd{background:var(--bg,#f4faf5);border:1px solid var(--line,#d3e6d9);border-radius:20px;padding:24px}.pwl .cd .n{font-size:3rem;font-weight:800;color:var(--pri,#2e9e55);line-height:1}.pwl .cd h3{margin:10px 0 8px;font-size:1.25rem}.pwl .cd p{font-size:1rem;margin:0}'
++'.pwl .big{font-size:clamp(3.5rem,13vw,9rem);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--pri,#2e9e55);margin:0 0 6px}.pwl .big small{display:block;font-size:clamp(1.1rem,3vw,1.6rem);font-weight:600;letter-spacing:0;color:var(--mut,#5d7565);margin-top:6px}'
++'.pwl .g4{display:grid;gap:16px}@media(min-width:700px){.pwl .g4{grid-template-columns:1fr 1fr}}.pwl .f{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pwl input[type=email]{flex:1;min-width:220px;padding:14px;border-radius:14px;border:1px solid var(--line,#d3e6d9);font:inherit;background:var(--bg,#f4faf5);color:inherit}.pwl footer{padding:28px 0;border-top:1px solid var(--line,#d3e6d9);font-size:14px;color:var(--mut,#5d7565)}.pwl footer .w{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}'
++'@keyframes pwin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.pwl [data-enter]>*{animation:pwin .6s both}.pwl [data-enter]>*:nth-child(2){animation-delay:.08s}.pwl [data-enter]>*:nth-child(3){animation-delay:.16s}.pwl .hero .fr{animation:pwin .7s .2s both}@media(prefers-reduced-motion:reduce){.pwl *{animation:none!important;transition:none!important}}';
+function landing(){var c=LP,dc=function(n,b,z,p){return '<div class="dc"><div class="ph">🐕</div><div><b>'+n+'</b> · '+b+'<div>📍 '+z+'</div><span class="tag">'+c.ex+'</span><div class="pr3"><div><small>10 min</small><b>'+p[0]+' €</b></div><div class="mid"><small>30 min</small><b>'+p[1]+' €</b></div><div><small>'+(ES?'1 hora':'1 hour')+'</small><b>'+p[2]+' €</b></div></div></div></div>'};
+ return '<style>'+LCSS+'</style><div class="pwl"><header><div class="w"><span class="logo">🐾 Pawlk</span><a class="b alt" href="#pw-entra">'+c.n+'</a></div></header>'
+ +'<main><section class="hero"><div class="w"><div data-enter><h1>'+c.h+'</h1><p>'+c.p+'</p><div class="row"><a class="b" href="#pw-entra">'+c.b1+'</a><a class="b alt" href="#pw-como">'+c.b2+'</a></div></div>'
+ +'<div class="fr lift" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>Pawlk</span></div><div class="tabs">'+c.tab.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><div class="dg">'+dc('Luna','Labrador','Santa Catalina · 1,7 km',[3,7,12])+dc('Toby','Beagle','Portixol · 2,4 km',[2,5,9])+'</div></div></div></section>'
+ +'<section id="pw-como"><div class="w"><h2>'+c.h2a+'</h2><div class="st">'+c.s.map(function(x){return '<div class="cd lift"><div class="n">'+x[0]+'</div><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>'}).join('')+'</div></div></section>'
+ +'<section><div class="w"><h2>'+c.h2b+'</h2><div class="big">10 · 30 · 60<small>'+c.min+'</small></div><p>'+c.pb+'</p></div></section>'
+ +'<section><div class="w"><h2>'+c.h2c+'</h2><div class="g4">'+c.c.map(function(x){return '<div class="cd lift"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join('')+'</div></div></section>'
+ +'<section id="pw-entra"><div class="w"><h2>'+c.h2d+'</h2><p>'+c.pd+'</p><div class="f"><input id="pw-em" type="email" autocomplete="email" placeholder="'+T.e+'" aria-label="'+T.e+'"><button class="b" id="pw-go">'+T.b+'</button>'+(C.GOOGLE?'<button class="b alt" id="pw-gg">'+T.g+'</button>':'')+'</div><p id="pw-msg" style="font-size:14px;margin-top:14px"></p>'
+ +'<p style="font-size:14px">'+c.legal+' <a class="ul" href="legal.html#terms">'+c.lt+'</a>, <a class="ul" href="legal.html#privacy">'+c.lp+'</a> '+(ES?'y las':'and the')+' <a class="ul" href="legal.html#rules">'+c.lr+'</a>.</p></div></section></main>'
+ +'<footer><div class="w"><span>🐾 Pawlk</span><span><a class="ul" href="legal.html#terms">'+c.lt+'</a> · <a class="ul" href="legal.html#privacy">'+c.lp+'</a> · <a class="ul" href="legal.html#rules">'+c.lr+'</a></span></div></footer></div>'}
+function login(){ov(landing(),true);
  document.getElementById('pw-go').onclick=function(){var em=document.getElementById('pw-em').value.trim(),m=document.getElementById('pw-msg');if(!em)return;
   sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}}).then(function(r){m.textContent=r.error?T.err+r.error.message:T.sent.replace('{0}',em)})};
  if(C.GOOGLE)document.getElementById('pw-gg').onclick=function(){sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})}}
@@ -391,10 +433,11 @@ function media(d,big){const hd=MOD.ph[d.id]||MOD.dogs[d.id]&&d.ownerId!==me,p=!h
  if(p)return `<img src="${esc(p)}" alt="${esc(d.name)}">`;
  if(v)return big?`<video src="${esc(v)}" controls playsinline></video>`:`<video src="${esc(v)}#t=0.1" preload="metadata" muted playsinline></video>`;
  return `<span>🐕</span>`}
-function card(d,x){const f=ME.favs.includes(d.id),ok=d.avail&&!d.booked,ds=dist(d);
+const priceStrip=d=>`<div class="pr3"><div><small>${t('m10')}</small><b>${eur(d.p10)}</b></div><div class="mid"><small>${t('m30')}</small><b>${eur(d.p30)}</b></div><div><small>${t('h1')}</small><b>${eur(d.p60)}</b></div></div>`;
+function card(d,x,big){const f=ME.favs.includes(d.id),ok=d.avail&&!d.booked,ds=dist(d);
  return `<div class="card" onclick="op('${d.id}')"><div class="media">${media(d)}</div>
  <button class="fav" onclick="event.stopPropagation();fav('${d.id}')">${f?'💚':'🤍'}</button>
- <div class="info"><b>${esc(d.name)}</b> · ${esc(d.breed)}<div>📍 ${esc(d.zone)}${ds!=null?' · '+ds.toFixed(1)+' km':''} · 👤 ${d.demo?esc(t('example')):nm(d.ownerId)+' '+stt(d.ownerId)}</div><div>📅 ${dates(d)}</div><div>💶 ${t('from',eur(d.p10))}</div>
+ <div class="info"><b>${esc(d.name)}</b> · ${esc(d.breed)}<div>📍 ${esc(d.zone)}${ds!=null?' · '+ds.toFixed(1)+' km':''} · 👤 ${d.demo?esc(t('example')):nm(d.ownerId)+' '+stt(d.ownerId)}</div><div>📅 ${dates(d)}</div>${big?priceStrip(d):`<div>💶 ${t('from',eur(d.p10))}</div>`}
  <span class="tag ${ok&&!MOD.dogs[d.id]?'':'no'}">${d.demo?t('example'):MOD.dogs[d.id]?t('modhid'):d.booked?t('booked'):ok?t('avail'):t('unavail')}</span></div>${x||''}</div>`}
 function op(id){const d=dogs.find(x=>x.id===id)||demoDogs().find(x=>x.id===id);if(!d)return;const own=d.ownerId===me,ok=d.avail&&!d.booked;
  const th=[...(d.imgs||[]).map((s,i)=>`<img src="${esc(s)}" onclick="big('${id}',${i},0)">`),...(d.vids||[]).map((s,i)=>`<video src="${esc(s)}#t=0.1" preload="metadata" muted onclick="big('${id}',${i},1)"></video>`)].join('');
@@ -638,8 +681,8 @@ function render(){
   <div class="mapw"><svg id="wm" class="wm" viewBox="0 0 ${WU} ${HU}" role="img"><use href="#land"/><g id="pg"></g></svg>
   <div class="zb"><button onclick="zoom(.5)" aria-label="+">+</button><button onclick="zoom(2)" aria-label="−">−</button><button onclick="fitMap()" title="${t('center')}">⌖</button></div></div>
   <p class="sub">${hasL(ME.loc)?t('myloc',ME.loc.lat+', '+ME.loc.lng)+' · ':t('setloc')+' '}${t('mapsub')}</p>
-  <div class="grid">${l.map(d=>card(d)).join('')||`<div class="empty">${t('empty_home')}</div>`}</div>
-  ${nx.length?`<h2 style="margin-top:24px">${t('soon')}</h2><div class="grid">${nx.map(d=>card(d)).join('')}</div>`:''}`;
+  <div class="grid">${l.map(d=>card(d,'',true)).join('')||`<div class="empty">${t('empty_home')}</div>`}</div>
+  ${nx.length?`<h2 style="margin-top:24px">${t('soon')}</h2><div class="grid">${nx.map(d=>card(d,'',true)).join('')}</div>`:''}`;
   mapEv();if(VB)setVB(VB.x,VB.y,VB.w);else fitMap()}
  if(tab==='mine'){const l=dogs.filter(d=>d.ownerId===me);
   a.innerHTML=`<h2>${t('mine_h')}</h2><p class="sub">${t('mine_s')}</p>${mf?upform():`<button class="btn" onclick="mf=true;render()">${t('adddog')}</button>`}
@@ -725,5 +768,6 @@ function modHtml(){let h='';
  return h}
 document.documentElement.lang=lang;render();init();
 </script>
+<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script>
 </body>
 </html>
