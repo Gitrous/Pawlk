@@ -86,7 +86,7 @@ var ES=(function(){try{var l=localStorage.getItem('pylang');if(l)return l==='es'
  s:'Pawlk is not configured yet',sx:'Open config.js in your repository and fill in SUPABASE_URL and SUPABASE_ANON_KEY (Supabase → Project Settings → API). Steps are in the README.',out:'Sign out'};
 function ov(h,full){var d=document.getElementById('pw-ov');if(!d){d=document.createElement('div');d.id='pw-ov';document.body.appendChild(d)}
  d.style.cssText=full?'position:fixed;inset:0;z-index:100;overflow:auto;background:var(--bg,#f4faf5);color:var(--ink,#16301f);font-family:system-ui,-apple-system,sans-serif':'position:fixed;inset:0;z-index:100;background:var(--bg,#f4faf5);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,sans-serif';
- d.innerHTML=h?(full?h:'<div style="background:var(--card,#fff);color:var(--ink,#16301f);border:1px solid var(--line,#d3e6d9);border-radius:20px;padding:24px;max-width:380px;width:100%;text-align:center"><div style="display:flex;justify-content:center;margin-bottom:8px"><span style="width:56px;height:56px;border-radius:16px;background:#1f7a41;color:#fff;display:grid;place-items:center;font-weight:800;font-size:26px">P</span></div>'+h+'</div>'):'';d.style.display=h?(full?'block':'flex'):'none'}
+ d.innerHTML=h?(full?h:'<div style="background:var(--card,#fff);color:var(--ink,#16301f);border:1px solid var(--line,#d3e6d9);border-radius:20px;padding:24px;max-width:380px;width:100%;text-align:center"><div style="font-size:44px;line-height:1;margin-bottom:8px">🐾</div><div style="font-weight:800;font-size:22px;margin-bottom:8px">Pawlk</div>'+h+'</div>'):'';d.style.display=h?(full?'block':'flex'):'none'}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var LP=ES?{n:'Entrar',h:'Paseos de perros entre vecinos',p:'Publica a tu perro con lo que pagas por 10, 30 o 60 minutos. Un vecino se ofrece y tú eliges.',b1:'Crear mi cuenta',b2:'Ver cómo funciona',tab:['Mapa','Mi perro','Favoritos'],ex:'Ejemplo',avail:'Disponible para paseo',
  h2a:'Así funciona',s:[['1','Publica a tu perro','Fotos, fechas y el precio que pagas por 10, 30 o 60 minutos.'],['2','Recibe ofertas','Un vecino se ofrece a pasearlo y habláis por un chat cifrado.'],['3','Confirma y pasea','Aceptas el día y la hora. Al terminar recibes un parte con duración, fotos y recorrido.']],
@@ -539,8 +539,8 @@ async function loadNames(){
  const ids=[...new Set([me,...dogs.map(d=>d.ownerId),...reqs.map(r=>r.walkerId)])].filter(i=>i&&!names[i]);
  if(ids.length){try{const p=await user.profiles(ids);ids.forEach(i=>names[i]=(p[i]&&p[i].name)||'')}catch(e){}}
  render()}
-function fav(id){if(String(id).startsWith('demo')){toast(t('demo_note'));return}const i=ME.favs.indexOf(id);if(i<0){ME.favs.push(id);ME.alerts.push(id);toast(t('t_saved'))}else{ME.favs.splice(i,1);ME.alerts=ME.alerts.filter(x=>x!==id)}sp();render()}
-function alrt(id){if(String(id).startsWith('demo'))return;const i=ME.alerts.indexOf(id);i<0?ME.alerts.push(id):ME.alerts.splice(i,1);sp();render();askBr()}
+function fav(id){const i=ME.favs.indexOf(id);if(i<0){ME.favs.push(id);ME.alerts.push(id);toast(t('t_saved'))}else{ME.favs.splice(i,1);ME.alerts=ME.alerts.filter(x=>x!==id)}sp();render()}
+function alrt(id){const i=ME.alerts.indexOf(id);i<0?ME.alerts.push(id):ME.alerts.splice(i,1);sp();render();askBr()}
 function askBr(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().then(render)}catch(e){}}
 function media(d,big){const hd=MOD.ph[d.id]||MOD.dogs[d.id]&&d.ownerId!==me,p=!hd&&d.imgs&&d.imgs[0],v=!hd&&d.vids&&d.vids[0];
  if(p)return `<img src="${esc(p)}" alt="${esc(d.name)}">`;
@@ -801,7 +801,7 @@ function render(){
  if(tab==='mine'){const l=dogs.filter(d=>d.ownerId===me);
   a.innerHTML=`<h2>${t('mine_h')}</h2><p class="sub">${t('mine_s')}</p>${mf?upform():`<button class="btn" onclick="mf=true;render()">${t('adddog')}</button>`}
   <div class="grid" style="margin-top:14px">${l.map(d=>card(d,`<div style="padding:0 12px 12px;display:flex;gap:6px"><button class="btn alt" onclick="event.stopPropagation();toggleAv('${d.id}',${!d.avail})">${d.avail?t('pause'):t('publish')}</button><button class="btn alt" onclick="event.stopPropagation();edit('${d.id}')">✏️</button><button class="btn alt" onclick="event.stopPropagation();del('${d.id}')">🗑</button></div>`)).join('')||(mf?'':`<div class="empty">${t('mine_e')}</div>`)}</div>`}
- if(tab==='fav'){const l=dogs.filter(d=>ME.favs.includes(d.id));
+ if(tab==='fav'){const l=[...dogs,...demoDogs()].filter(d=>ME.favs.includes(d.id));
   a.innerHTML=`<h2>${t('favs_h')}</h2><p class="sub">${t('favs_s')}</p><div class="grid">${l.map(d=>card(d,`<div style="padding:0 12px 12px"><button class="btn alt" onclick="event.stopPropagation();alrt('${d.id}')">${ME.alerts.includes(d.id)?t('alon'):t('aloff')}</button></div>`)).join('')||`<div class="empty">${t('favs_e')}</div>`}</div>${favwHtml()}`}
  if(tab==='cal'){if(cur)a.innerHTML=thread();else{
   const w=reqs.filter(r=>mine(r)&&(r.status==='accepted'||r.status==='done')).sort((x,y)=>(x.status==='done')-(y.status==='done')||String(x.date).localeCompare(String(y.date)));
@@ -835,7 +835,7 @@ function showLegal(k){k=k||'terms';$('#mbody').innerHTML=`<div class="body"><div
 const consentOK=()=>!!(ME.cons&&ME.cons.v===CONSENT_V);
 function gate(){const g=$('#gate');if(!g)return;const need=!!(db&&user&&ME.loaded&&!consentOK());g.style.display=need?'flex':'none';if(!need){g.innerHTML='';g.dataset.l='';return}
  if(g.dataset.l===lang&&g.innerHTML)return;g.dataset.l=lang;
- g.innerHTML=`<div class="gbox"><div style="display:flex;justify-content:center;margin-bottom:8px"><span style="width:56px;height:56px;border-radius:16px;background:#1f7a41;color:#fff;display:grid;place-items:center;font-weight:800;font-size:26px">P</span></div><h2 style="text-align:center">${t('gate_h')}</h2><p>${t('gate_x')}</p>
+ g.innerHTML=`<div class="gbox"><div style="text-align:center;margin-bottom:8px;font-size:44px;line-height:1">🐾</div><div style="text-align:center;font-weight:800;font-size:22px;margin-bottom:8px">Pawlk</div><h2 style="text-align:center">${t('gate_h')}</h2><p>${t('gate_x')}</p>
  <label class="ck"><input type="checkbox" id="cg1" onchange="gateChk()"> ${t('gate_adult')}</label>
  <label class="ck"><input type="checkbox" id="cg2" onchange="gateChk()"><span>${t('gate_acc1')} <a class="pl" onclick="showLegal('terms')">${t('lg_terms')}</a> ${t('and')} <a class="pl" onclick="showLegal('privacy')">${t('lg_privacy')}</a>, ${t('gate_acc2')} <a class="pl" onclick="showLegal('rules')">${t('lg_rules')}</a>.</span></label>
  <p style="font-size:13px;color:var(--mut)">${t('gate_note')}</p><button class="btn" id="cgo" disabled onclick="acceptConsent()">${t('gate_ok')}</button> <button class="btn alt" onclick="declineConsent()">${t('gate_no')}</button></div>`}
