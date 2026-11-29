@@ -91,13 +91,13 @@ function ov(h,full){var d=document.getElementById('pw-ov');if(!d){d=document.cre
  d.innerHTML=h?(full?h:'<div style="background:var(--card,#fff);color:var(--ink,#16301f);border:1px solid var(--line,#d3e6d9);border-radius:20px;padding:24px;max-width:380px;width:100%;text-align:center"><div style="font-size:44px;line-height:1;margin-bottom:8px">🐾</div><div style="font-weight:800;font-size:22px;margin-bottom:8px">Pawlk</div>'+h+'</div>'):'';d.style.display=h?(full?'block':'flex'):'none'}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var LP=ES?{n:'Entrar',h:'Paseos de perros entre vecinos',p:'Publica a tu perro con lo que pagas por 10, 30 o 60 minutos. Un vecino se ofrece y tú eliges.',b1:'Crear mi cuenta',b2:'Ver cómo funciona',tab:['Mapa','Mi perro','Favoritos'],ex:'Ejemplo',avail:'Disponible para paseo',
- h2a:'Así funciona',s:[['1','Publica a tu perro','Fotos, fechas y el precio que pagas por 10, 30 o 60 minutos.'],['2','Recibe ofertas','Un vecino se ofrece a pasearlo y habláis por un chat cifrado.'],['3','Confirma y pasea','Aceptas el día y la hora. Al terminar recibes un parte con duración, fotos y recorrido.']],
- h2b:'Tú pones el precio',pb:'Fijas lo que pagas por cada duración. Pawlk no gestiona los pagos: los acordáis entre vosotros.',min:'minutos',
+ h2a:'Así funciona',s:[['1','Publica a tu perro','Fotos, fechas y el precio que pagas por 10, 30 o 60 minutos.'],['2','Elige paseador','Un vecino se ofrece a pasearlo y habláis por un chat cifrado.'],['3','Paga al terminar','Cuando el paseo está hecho, pagas desde tu cartera y el paseador recibe su dinero.']],
+ h2b:'Tú pones el precio',pb:'Eliges cuánto tiempo quieres que pasee tu perro y pagas cuando el paseo está hecho. Por ahora la cartera es de prueba y los pagos son ficticios.',min:'minutos',
  h2c:'Pasea con confianza',c:[['Chats cifrados','Solo vosotros dos podéis leer los mensajes, las fechas y los precios.'],['Perfiles y valoraciones','Cada paseo termina con una valoración de ambas partes.'],['Marca de verificado','La concede el administrador tras comprobar a la persona.'],['Parte del paseo','Duración, fotos y recorrido, con un botón de «todo bien».']],
  h2d:'Entra en Pawlk',pd:'Te enviamos un enlace al correo. Sin contraseñas.',legal:'Al entrar aceptas los',lt:'Términos',lp:'Privacidad',lr:'Normas'}:
  {n:'Sign in',h:'Dog walks between neighbors',p:'Post your dog with what you pay for 10, 30 or 60 minutes. A neighbor offers and you choose.',b1:'Create my account',b2:'See how it works',tab:['Map','My dog','Favorites'],ex:'Example',avail:'Available for a walk',
- h2a:'How it works',s:[['1','Post your dog','Photos, dates and what you pay for 10, 30 or 60 minutes.'],['2','Get offers','A neighbor offers to walk it and you talk in an encrypted chat.'],['3','Confirm and walk','You accept the day and time. Afterwards you get a report with duration, photos and route.']],
- h2b:'You set the price',pb:'You decide what you pay for each length. Pawlk does not process payments: you agree on them between you.',min:'minutes',
+ h2a:'How it works',s:[['1','Post your dog','Photos, dates and what you pay for 10, 30 or 60 minutes.'],['2','Choose a walker','A neighbor offers to walk it and you talk in an encrypted chat.'],['3','Pay when it is done','Once the walk is done, you pay from your wallet and the walker receives the money.']],
+ h2b:'You set the price',pb:'You choose how long your dog is walked and pay once the walk is done. For now the wallet is a test and payments are simulated.',min:'minutes',
  h2c:'Walk with confidence',c:[['Encrypted chats','Only the two of you can read the messages, dates and prices.'],['Profiles and reviews','Every walk ends with a review from both sides.'],['Verified mark','Granted by the administrator after checking the person.'],['Walk report','Duration, photos and route, with an “all good” button.']],
  h2d:'Sign in to Pawlk',pd:'We email you a link. No passwords.',legal:'By signing in you accept the',lt:'Terms',lp:'Privacy',lr:'Rules'};
 var LCSS=`
@@ -480,6 +480,7 @@ function km(a,b,c,d){const R=6371,q=Math.PI/180,x=(c-a)*q,y=(d-b)*q,h=Math.sin(x
 const hasL=o=>o&&typeof o.lat==='number'&&typeof o.lng==='number';
 const dist=d=>hasL(ME.loc)&&hasL(d)?km(ME.loc.lat,ME.loc.lng,d.lat,d.lng):null;
 function toast(x){const e=$('#toast');e.textContent=x;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
+var WAL={bal:0,tx:[],paid:{}};
 const sp=()=>{try{db.doc(PP+me+'/prefs').set(ME).catch(()=>{})}catch(e){}};
 function push(k,...a){ME.notes.unshift({k,a,t:new Date().toLocaleString(loc())});ME.notes=ME.notes.slice(0,30);sp();const m=t('n_'+k,...a);toast('🔔 '+m);
  try{if(Notification.permission==='granted')new Notification('Pawlk',{body:m})}catch(e){}render()}
@@ -519,7 +520,7 @@ async function rebuild(){if(!offL||!ansL)return;const my=++rb,out=[];
    else if(was===undefined&&r.walkerId===me&&r.status==='invited')push('inv',dn(r.ownerId),r.dogName);
    else if(was!==undefined&&was!==r.status)push(r.status==='accepted'?'acc':r.status==='rejected'||(r.status==='cancelled'&&was==='invited')?'rej':r.status==='done'?'done':'can',dn(r.ownerId===me?r.walkerId:r.ownerId),r.dogName)}
   pst[r.id]=r.status});
- firstR=false;reqs=out;buildDogs();watchThreads();loadNames();cleanEm();resumeWalk()}
+ firstR=false;reqs=out;buildDogs();watchThreads();loadNames();cleanEm();resumeWalk();claimPayouts()}
 async function cleanEm(){for(const r of reqs){if(r.ownerId!==me||r.status==='accepted'||r.status==='pending'||r.status==='invited')continue;const a=(ANS[me]||{})[r.id];if(!a||!a.c||a.clean)continue;
   const ad=(await dcache(r.walkerId,a.c))||{};if(ad.em){const m={...(ANS[me]||{})};m[r.id]={...a,clean:1,c:await enc(r.walkerId,{date:ad.date,time:ad.time})};await saveAns(m)}}}
 function watchThreads(){reqs.forEach(r=>{if(CHW[r.tk])return;CHW[r.tk]=1;[r.ownerId,r.walkerId].forEach(au=>db.doc('chats/'+au+'/t/'+r.tk).onSnapshot(s=>{CHT[r.tk]=CHT[r.tk]||{};CHT[r.tk][au]=s.exists?(s.data().m||{}):{};buildMsgs(r.tk)},()=>{}))})}
@@ -542,7 +543,7 @@ async function init(){
  db.collection('flags').onSnapshot(s=>{FLG={};s.docs.forEach(x=>FLG[x.id]=x.data().f||{});render()},E);
  db.doc('mod/state').onSnapshot(s=>{MOD={dogs:{},ph:{},users:{},done:{},...(s.exists?s.data():{})};buildDogs();rebuild()},E);
  db.doc(PP+me+'/blocks').onSnapshot(s=>{BL=s.exists?(s.data().ids||[]):[];buildDogs();rebuild()},E);
- db.doc(PP+me+'/prefs').onSnapshot(s=>{ME={favs:[],alerts:[],notes:[],favw:[],...(s.exists?s.data():{}),loaded:1};render()},E);
+ db.doc(PP+me+'/wallet').onSnapshot(s=>{WAL={bal:0,tx:[],paid:{},...(s.exists?s.data():{})};render()},E);db.doc(PP+me+'/prefs').onSnapshot(s=>{ME={favs:[],alerts:[],notes:[],favw:[],...(s.exists?s.data():{}),loaded:1};render()},E);
  db.collection('pubkeys').onSnapshot(s=>{s.docs.forEach(x=>PUB[x.id]=x.data().k);KEYS={};DC={};rebuild();Object.keys(CHT).forEach(buildMsgs)},E);
  db.collection('dogs').onSnapshot(s=>{DOGM={};s.docs.forEach(x=>DOGM[x.id]=x.data().dogs||{});buildDogs();first=false;loadNames()},E);
  db.collection('offers').onSnapshot(s=>{OFF={};s.docs.forEach(x=>OFF[x.id]=x.data().o||{});offL=true;rebuild()},E);
@@ -568,11 +569,11 @@ function card(d,x,big){const f=ME.favs.includes(d.id),ok=d.avail&&!d.booked,ds=d
 function op(id){const d=dogs.find(x=>x.id===id)||demoDogs().find(x=>x.id===id);if(!d)return;const own=d.ownerId===me,ok=d.avail&&!d.booked;
  const th=[...(d.imgs||[]).map((s,i)=>`<img src="${esc(s)}" onclick="big('${id}',${i},0)">`),...(d.vids||[]).map((s,i)=>`<video src="${esc(s)}#t=0.1" preload="metadata" muted onclick="big('${id}',${i},1)"></video>`)].join('');
  const pr=[[t('m10'),d.p10],[t('m30'),d.p30],[t('h1'),d.p60]].map(([l,v])=>`<div style="flex:1;text-align:center;background:var(--soft);color:var(--pri2);border-radius:12px;padding:8px"><div style="font-size:12px">${l}</div><b style="font-size:18px">${eur(v)}</b></div>`).join('');
- $('#mbody').innerHTML=`<div class="media" id="big">${media(d,true)}</div>${th?`<div class="thumbs">${th}</div>`:''}
+ $('#mbody').innerHTML=`<div class="media" id="big" style="position:relative">${media(d,true)}<button class="fav" aria-label="${lang==='es'?(ME.favs.includes(id)?'Quitar de favoritos':'Añadir a favoritos'):(ME.favs.includes(id)?'Remove from favorites':'Add to favorites')}" onclick="fav('${id}');op('${id}')">${ME.favs.includes(id)?'💚':'🤍'}</button></div>${th?`<div class="thumbs">${th}</div>`:''}
  <div class="body"><h2>${esc(d.name)} <small style="color:var(--mut);font-weight:400">${esc(d.breed)}</small></h2>
  <p>📍 ${esc(d.zone)} · 👤 ${d.demo?esc(t('example')):nm(d.ownerId)+' '+stt(d.ownerId)}<br>📅 ${dates(d)}</p>${d.demo?`<div class="rep">${t('demo_note')}<br><button class="btn" onclick="closeM();mf=true;nav('mine')">${t('demo_btn')}</button></div>`:`<p>${esc(d.notes)}</p>`}${fichaHtml(d)}<div style="display:flex;gap:8px;margin-bottom:12px">${pr}</div>
  ${!own&&ok&&!d.demo?`<div class="row"><label>${t('dur')}</label><select id="qd"><option value="10">${t('m10')} · ${eur(d.p10)}</option><option value="30">${t('m30')} · ${eur(d.p30)}</option><option value="60">${t('h1')} · ${eur(d.p60)}</option></select></div>
- <div style="display:flex;gap:8px" class="row"><div style="flex:1"><label>${t('day')}</label><input type="date" id="qdt" value="${esc(d.from)}" min="${esc(d.from)}" max="${esc(d.to||d.from)}"></div><div style="flex:1"><label>${t('time')}</label><input type="time" id="qt"></div></div>
+ <div style="display:flex;gap:8px" class="row"><div style="flex:1"><label>${t('day')}</label><input type="date" id="qdt" value="${esc(d.from)}"></div><div style="flex:1"><label>${t('time')}</label><input type="time" id="qt"></div></div>
  <div class="row"><label style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><input type="checkbox" id="qrep" style="width:auto"> ${t('repeat')} <select id="qwk" style="width:auto">${[2,4,8,12].map(n=>`<option value="${n}">${t('weeksN',n)}</option>`).join('')}</select></label></div>
  <div class="row"><label>${t('msg')}</label><input id="qm" placeholder="${esc(t('phmsg',d.name))}"></div>
  <button class="btn" onclick="sendReq('${id}')">${t('offer')}</button> `:''}
@@ -649,8 +650,26 @@ function pf(id){const p=PR[id]||{},w=rate(id,'walker'),o=rate(id,'owner'),l=RV.f
  <p>${badges(id).map(b=>`<span class="tag">${b}</span>`).join(' ')}</p><p>${t('rate_w')}: ${f(w)}<br>${t('rate_o')}: ${f(o)}</p>${p.bio?`<p>${esc(p.bio)}</p>`:''}${l.length?revList(l):''}
  ${IS_OWNER&&id!==me?`<button class="btn alt" onclick="setVerified('${id}',${!VF[id]})">${VF[id]?t('unverify'):t('verify')}</button> `:''}${id!==me?`<button class="btn alt" onclick="toggleFavW('${id}');pf('${id}')">${(ME.favw||[]).includes(id)?t('favw_on'):t('favw_add')}</button> <button class="btn alt" onclick="toggleBlock('${id}')">${BL.includes(id)?t('unblock'):t('block')}</button> <button class="btn alt" onclick="openFlag('user','${id}')">${t('flag')}</button>${p.photo?` <button class="btn alt" onclick="openFlag('avatar','${id}')">${t('flag')} · ${t('f_avatar')}</button>`:''} `:''}<button class="btn alt" onclick="closeM()">${t('close')}</button></div>`;$('#modal').classList.add('on')}
 async function setVerified(id,v){try{v?await db.doc('verified/'+id).set({by:me,at:Date.now()}):await db.doc('verified/'+id).delete();closeM()}catch(e){toast(t('t_upd'))}}
+const WT={es:{wal:'Cartera (prueba)',bal:'Saldo disponible',add:'Añadir saldo',pay:'Pagar paseo',paid:'Pagado',fee:'Comisión Pawlk (10 %)',net:'Recibe el paseador',confirm:'Confirmar pago',cancel:'Cancelar',insuf:'Saldo insuficiente. Añade saldo en tu cartera.',done:'Pago realizado',got:'Has recibido un pago',none:'Sin movimientos todavía.',paidT:'Pago paseo',earnT:'Cobro paseo',addT:'Saldo de prueba',payfor:'Pagar el paseo de {0}',pw:'Importe'},en:{wal:'Wallet (test)',bal:'Available balance',add:'Add balance',pay:'Pay walk',paid:'Paid',fee:'Pawlk fee (10 %)',net:'Walker receives',confirm:'Confirm payment',cancel:'Cancel',insuf:'Not enough balance. Add funds to your wallet.',done:'Payment done',got:'You received a payment',none:'No movements yet.',paidT:'Walk payment',earnT:'Walk earnings',addT:'Test balance',payfor:'Pay the walk for {0}',pw:'Amount'}};
+const WTr=k=>WT[lang==='es'?'es':'en'][k];
+async function saveWal(){try{await db.doc(PP+me+'/wallet').set(WAL)}catch(e){toast(t('t_fail'))}}
+function addFunds(n){WAL={...WAL,bal:Math.round(((WAL.bal||0)+n)*100)/100,tx:[...(WAL.tx||[]),{t:Date.now(),label:WTr('addT'),amt:n}]};saveWal()}
+function walletHtml(){const w=WAL,rows=[...(w.tx||[])].reverse().slice(0,8);return `<div class="panel"><h3 style="margin:0 0 4px">${WTr('wal')}</h3><div style="font-size:28px;font-weight:800">${eur(w.bal||0)}</div><small>${WTr('bal')}</small><div class="row" style="margin-top:10px">${[10,20,50].map(n=>`<button class="btn alt" onclick="addFunds(${n})">+${n} €</button>`).join('')}</div>${rows.length?rows.map(x=>`<div class="note" style="cursor:default"><b>${esc(x.label)}</b> · ${x.amt>0?'+':''}${eur(x.amt)}${x.fee?`<div style="font-size:12px;color:var(--mut)">${WTr('fee')}: ${eur(x.fee)}</div>`:''}</div>`).join(''):`<p>${WTr('none')}</p>`}</div>`}
+function payBtn(x){if(x.ownerId!==me||x.status!=='done')return '';if(WAL.paid&&WAL.paid[x.id])return `<span class="tag">${WTr('paid')}</span>`;return `<button class="btn" onclick="payFor('${x.id}')">${WTr('pay')} · ${eur(x.price||0)}</button>`}
+function payFor(id){const r=reqs.find(x=>x.id===id);if(!r)return;const price=+r.price||0,fee=Math.round(price*10)/100,net=Math.round((price-fee)*100)/100;
+ if((WAL.bal||0)<price){toast(WTr('insuf'));return}
+ $('#mbody').innerHTML=`<div class="body"><h2>${esc(WTr('payfor').replace('{0}',r.dogName))}</h2><p>${WTr('pw')}: <b>${eur(price)}</b><br>${WTr('fee')}: ${eur(fee)}<br>${WTr('net')}: <b>${eur(net)}</b></p><div style="display:flex;gap:8px"><button class="btn" onclick="confirmPay('${id}')">${WTr('confirm')}</button><button class="btn alt" onclick="closeM()">${WTr('cancel')}</button></div></div>`;$('#modal').classList.add('on')}
+async function confirmPay(id){const r=reqs.find(x=>x.id===id);if(!r||(WAL.paid&&WAL.paid[id]))return;const price=+r.price||0,fee=Math.round(price*10)/100,net=Math.round((price-fee)*100)/100;
+ if((WAL.bal||0)<price){toast(WTr('insuf'));return}
+ WAL={...WAL,bal:Math.round(((WAL.bal||0)-price)*100)/100,tx:[...(WAL.tx||[]),{t:Date.now(),label:WTr('paidT')+': '+r.dogName,amt:-price,fee}],paid:{...(WAL.paid||{}),[id]:1}};
+ closeM();render();
+ try{await saveWal();await db.doc('payouts/'+r.walkerId+'/'+me+'_'+id).set({status:'held',amt:net,fee,price,ownerId:me,reqId:id,t:Date.now()});toast(WTr('done'))}catch(e){toast(t('t_fail'))}}
+async function claimPayouts(){for(const r of reqs){if(r.walkerId!==me||r.status!=='done')continue;const path='payouts/'+me+'/'+r.ownerId+'_'+r.id;let s;try{s=await db.doc(path).get()}catch(e){continue}if(!s||!s.exists)continue;const p=s.data();if(p.status!=='held')continue;
+ try{await db.doc(path).set({...p,status:'released'})}catch(e){continue}
+ WAL={...WAL,bal:Math.round(((WAL.bal||0)+p.amt)*100)/100,tx:[...(WAL.tx||[]),{t:Date.now(),label:WTr('earnT')+': '+r.dogName,amt:p.amt,fee:p.fee}]};
+ await saveWal();toast(WTr('got'))}}
 function meHtml(){const p=PR[me]||{};
- return `<h2>${t('prof')}</h2><p class="sub">${t('prof_s')} <a class="pl" onclick="showTour(0)">${t('howto')}</a></p><div class="panel"><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">${av(me,64)}<div>${nm(me)} ${stt(me)}<div>${badges(me).map(b=>`<span class="tag">${b}</span>`).join(' ')}</div></div></div>
+ return `<h2>${t('prof')}</h2><p class="sub">${t('prof_s')} <a class="pl" onclick="showTour(0)">${t('howto')}</a></p>${walletHtml()}<div class="panel"><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">${av(me,64)}<div>${nm(me)} ${stt(me)}<div>${badges(me).map(b=>`<span class="tag">${b}</span>`).join(' ')}</div></div></div>
  <div class="row"><label>${t('photo')}</label><input type="file" id="pph" accept="image/*"></div><div class="row"><label>${t('dname')}</label><input id="pdn" value="${esc(p.dname||names[me]||'')}"></div>
  <div class="row"><label>${t('city')}</label><input id="pct" value="${esc(p.city)}"></div><div class="row"><label>${t('bio')}</label><textarea id="pbio" rows="4" placeholder="${esc(t('phbio'))}">${esc(p.bio)}</textarea></div>
  <button class="btn" onclick="saveProfile()">${t('savebtn')}</button>${VF[me]?'':` <button class="btn alt" onclick="openVerify()">${t('verif_req')}</button>`}</div><p class="sub" style="margin-top:12px;max-width:560px">${t('idnote')}</p><h3>${t('revs')}</h3>${revList(RV.filter(r=>r.to===me).sort((a,b)=>b.t-a.t))}${privHtml()}${modHtml()}`}
@@ -722,7 +741,7 @@ function occRow(x,r){const mw=x.walkerId===me,can=mw&&x.status==='accepted'&&x.d
  ${can&&!WALK&&repOpen!==x.id?` <button class="btn" onclick="startWalk('${x.id}')">${t('start_walk')}</button> <button class="btn alt" onclick="repOpen='${x.id}';render()">${t('manual_rep')}</button>`:''}
  ${(x.status==='accepted'||x.status==='pending')&&r.of>1?` <button class="btn alt" onclick="cancelIds(['${x.id}'],'s_can')">${t('cancel_one')}</button>`:''}
  ${WALK&&WALK.rid===x.id&&WALK.on?walkPanel():''}${repOpen===x.id&&x.status==='accepted'&&mw?repForm(x):''}
- ${x.status==='done'?`<details open><summary>${t('rep_h')}</summary>${repCard(x)}</details>`:''}</div>`}
+ ${x.status==='done'?`<details open><summary>${t('rep_h')}</summary>${repCard(x)}</details>${payBtn(x)}`:''}</div>`}
 function thread(){const G=reqs.filter(x=>x.tk===cur).sort((a,b)=>(a.idx-b.idx)||String(a.date).localeCompare(String(b.date)));if(!G.length)return `<div class="empty">${t('nf')}</div>`;
  const r=G[0],own=r.ownerId===me,o2=own?r.walkerId:r.ownerId,ser=G.length>1,ms=msgs.filter(m=>m.req===cur).sort((a,b)=>a.t-b.t),
  pend=G.filter(x=>x.status==='pending'),inv=G.filter(x=>x.status==='invited'),acc=G.filter(x=>x.status==='accepted'),dn_=G.filter(x=>x.status==='done'),
@@ -754,7 +773,7 @@ const WU=3600,HU=1800,px=g=>(g+180)*10,py=a=>(90-a)*10;
 let VB=null,PT=new Map(),pd=0,moved=0;
 function shown(){const l=shownReal();return l.length||dogs.some(d=>d.avail&&!d.booked&&d.ownerId!==me)?l:demoDogs()}
 function shownReal(){let l=dogs.filter(d=>d.avail&&!d.booked&&d.ownerId!==me);
- if(fd)l=l.filter(d=>!d.from||(d.from<=fd&&fd<=(d.to||d.from)));
+ /* todos los perros disponibles todos los días: sin filtrar por rango de fechas */
  if(rad>0&&hasL(ME.loc))l=l.filter(d=>{const x=dist(d);return x!=null&&x<=rad});
  if(hasL(ME.loc))l.sort((x,y)=>(dist(x)??1e9)-(dist(y)??1e9));return l}
 const aspect=()=>{const s=$('#wm');return s&&s.clientWidth?s.clientHeight/s.clientWidth:.62};
