@@ -1,6 +1,6 @@
 -- Pawlk · configuración de Supabase
 -- Pégalo entero en Supabase → SQL Editor → New query → Run (una sola vez).
--- Al final cambia TU_CORREO por el correo con el que vas a entrar como administrador.
+-- Al final está el correo del administrador (gsguillex992@gmail.com).
 
 -- 1) Tabla de documentos (misma estructura de rutas que usa la app)
 create table if not exists public.docs (
@@ -97,4 +97,4 @@ revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
 
 -- 8) Tu cuenta de administrador (verificar perfiles y moderar)
-insert into public.admins (email) values ('TU_CORREO') on conflict do nothing;
+insert into public.admins (email) values ('gsguillex992@gmail.com') on conflict do nothing;
