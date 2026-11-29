@@ -2,7 +2,7 @@
 // la seguridad está en las reglas de la base de datos (supabase-setup.sql), no en ocultarlos.
 window.PAWLK_CONFIG = {
   SUPABASE_URL: '',        // ej. https://abcdefgh.supabase.co
-  SUPABASE_ANON_KEY: '',   // la clave «anon / public» (NO la service_role)
+  SUPABASE_ANON_KEY: 'sb_publishable_1447Sc_tNadU8j8I3Fvc2w_5mAvHLON',   // la clave «anon / public» (NO la service_role)
   GOOGLE: false,            // pon true si activas el acceso con Google en Supabase
   // Datos del titular que aparecen en los Términos y la Política de privacidad.
   // Mientras falte alguno, el texto muestra «COMPLETAR …» resaltado.
