@@ -98,29 +98,130 @@ var LP=ES?{n:'Entrar',h:'Paseos de perros entre vecinos',p:'Publica a tu perro c
  h2b:'You set the price',pb:'You decide what you pay for each length. Pawlk does not process payments: you agree on them between you.',min:'minutes',
  h2c:'Walk with confidence',c:[['Encrypted chats','Only the two of you can read the messages, dates and prices.'],['Profiles and reviews','Every walk ends with a review from both sides.'],['Verified mark','Granted by the administrator after checking the person.'],['Walk report','Duration, photos and route, with an “all good” button.']],
  h2d:'Sign in to Pawlk',pd:'We email you a link. No passwords.',legal:'By signing in you accept the',lt:'Terms',lp:'Privacy',lr:'Rules'};
-var LCSS='.pwl *{box-sizing:border-box}.pwl{line-height:1.5}.pwl .w{max-width:1100px;margin:0 auto;padding:0 24px}.pwl section{min-height:100svh;display:flex;align-items:center;padding:72px 0}.pwl section>.w{width:100%}.pwl section:nth-of-type(even){background:var(--card,#fff)}'
-+'.pwl header{position:sticky;top:0;z-index:2;background:var(--card,#fff);border-bottom:1px solid var(--line,#d3e6d9)}.pwl header .w{display:flex;align-items:center;justify-content:space-between;height:60px}.pwl .logo{font-weight:800;font-size:20px;color:var(--pri,#2e9e55)}'
-+'.pwl h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}.pwl h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;margin:0 0 28px;letter-spacing:-.01em}.pwl p{margin:0 0 18px;font-size:1.125rem;max-width:34em}'
-+'.pwl .hero .w{display:grid;gap:40px;align-items:center}@media(min-width:900px){.pwl .hero .w{grid-template-columns:1.05fr .95fr}}.pwl .row{display:flex;gap:12px;flex-wrap:wrap}'
-+'.pwl .b{display:inline-block;border:0;border-radius:14px;padding:14px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;background:var(--pri,#2e9e55);color:#fff;transition:transform .15s,background .15s}.pwl .b:hover{transform:translateY(-1px);background:var(--pri2,#1f7a41)}.pwl .b:active{transform:translateY(1px)}.pwl .b.alt{background:var(--soft,#dff3e5);color:var(--pri2,#1f7a41)}'
-+'.pwl .ul{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .25s}.pwl .ul:hover{background-size:100% 1.5px}.pwl a:focus-visible,.pwl button:focus-visible,.pwl input:focus-visible{outline:3px solid var(--pri,#2e9e55);outline-offset:2px}'
-+'.pwl .lift{transition:transform .2s,box-shadow .2s}.pwl .lift:hover{transform:translateY(-2px)}.pwl .fr{border:1px solid var(--line,#d3e6d9);border-radius:20px;background:var(--bg,#f4faf5);overflow:hidden}.pwl .fr .bar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:var(--card,#fff);border-bottom:1px solid var(--line,#d3e6d9);font-size:13px;color:var(--mut,#5d7565)}.pwl .fr .bar i{width:10px;height:10px;border-radius:50%;background:var(--line,#d3e6d9)}'
-+'.pwl .tabs{display:flex;gap:6px;padding:12px 14px 0}.pwl .tabs span{padding:6px 12px;border-radius:16px;font-size:13px;font-weight:600;color:var(--mut,#5d7565)}.pwl .tabs span:first-child{background:var(--soft,#dff3e5);color:var(--pri2,#1f7a41)}'
-+'.pwl .dg{display:grid;gap:12px;padding:12px 14px 16px}.pwl .dc{display:flex;gap:12px;background:var(--card,#fff);border:1px solid var(--line,#d3e6d9);border-radius:16px;padding:12px}.pwl .dc .ph{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--soft,#dff3e5),var(--pri,#2e9e55));display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}.pwl .dc div{font-size:13px;color:var(--mut,#5d7565)}.pwl .dc b{font-size:16px;color:var(--ink,#16301f)}.pwl .dc .pr3{margin-top:8px}.pwl .dc .pr3 b{font-size:17px}'
-+'.pwl .st{display:grid;gap:16px}@media(min-width:900px){.pwl .st{grid-template-columns:repeat(3,1fr)}}.pwl .cd{background:var(--bg,#f4faf5);border:1px solid var(--line,#d3e6d9);border-radius:20px;padding:24px}.pwl .cd .n{font-size:3rem;font-weight:800;color:var(--pri,#2e9e55);line-height:1}.pwl .cd h3{margin:10px 0 8px;font-size:1.25rem}.pwl .cd p{font-size:1rem;margin:0}'
-+'.pwl .big{font-size:clamp(3.5rem,13vw,9rem);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--pri,#2e9e55);margin:0 0 6px}.pwl .big small{display:block;font-size:clamp(1.1rem,3vw,1.6rem);font-weight:600;letter-spacing:0;color:var(--mut,#5d7565);margin-top:6px}'
-+'.pwl .g4{display:grid;gap:16px}@media(min-width:700px){.pwl .g4{grid-template-columns:1fr 1fr}}.pwl .f{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pwl input[type=email]{flex:1;min-width:220px;padding:14px;border-radius:14px;border:1px solid var(--line,#d3e6d9);font:inherit;background:var(--bg,#f4faf5);color:inherit}.pwl footer{padding:28px 0;border-top:1px solid var(--line,#d3e6d9);font-size:14px;color:var(--mut,#5d7565)}.pwl footer .w{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}'
-+'@keyframes pwin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.pwl [data-enter]>*{animation:pwin .6s both}.pwl [data-enter]>*:nth-child(2){animation-delay:.08s}.pwl [data-enter]>*:nth-child(3){animation-delay:.16s}.pwl .hero .fr{animation:pwin .7s .2s both}@media(prefers-reduced-motion:reduce){.pwl *{animation:none!important;transition:none!important}}';
-function landing(){var c=LP,dc=function(n,b,z,p){return '<div class="dc"><div class="ph">🐕</div><div><b>'+n+'</b> · '+b+'<div>📍 '+z+'</div><span class="tag">'+c.ex+'</span><div class="pr3"><div><small>10 min</small><b>'+p[0]+' €</b></div><div class="mid"><small>30 min</small><b>'+p[1]+' €</b></div><div><small>'+(ES?'1 hora':'1 hour')+'</small><b>'+p[2]+' €</b></div></div></div></div>'};
- return '<style>'+LCSS+'</style><div class="pwl"><header><div class="w"><span class="logo">🐾 Pawlk</span><a class="b alt" href="#pw-entra">'+c.n+'</a></div></header>'
- +'<main><section class="hero"><div class="w"><div data-enter><h1>'+c.h+'</h1><p>'+c.p+'</p><div class="row"><a class="b" href="#pw-entra">'+c.b1+'</a><a class="b alt" href="#pw-como">'+c.b2+'</a></div></div>'
- +'<div class="fr lift" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>Pawlk</span></div><div class="tabs">'+c.tab.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><div class="dg">'+dc('Luna','Labrador','Santa Catalina · 1,7 km',[3,7,12])+dc('Toby','Beagle','Portixol · 2,4 km',[2,5,9])+'</div></div></div></section>'
- +'<section id="pw-como"><div class="w"><h2>'+c.h2a+'</h2><div class="st">'+c.s.map(function(x){return '<div class="cd lift"><div class="n">'+x[0]+'</div><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>'}).join('')+'</div></div></section>'
- +'<section><div class="w"><h2>'+c.h2b+'</h2><div class="big">10 · 30 · 60<small>'+c.min+'</small></div><p>'+c.pb+'</p></div></section>'
- +'<section><div class="w"><h2>'+c.h2c+'</h2><div class="g4">'+c.c.map(function(x){return '<div class="cd lift"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join('')+'</div></div></section>'
- +'<section id="pw-entra"><div class="w"><h2>'+c.h2d+'</h2><p>'+c.pd+'</p><div class="f"><input id="pw-em" type="email" autocomplete="email" placeholder="'+T.e+'" aria-label="'+T.e+'"><button class="b" id="pw-go">'+T.b+'</button>'+(C.GOOGLE?'<button class="b alt" id="pw-gg">'+T.g+'</button>':'')+'</div><p id="pw-msg" style="font-size:14px;margin-top:14px"></p>'
- +'<p style="font-size:14px">'+c.legal+' <a class="ul" href="legal.html#terms">'+c.lt+'</a>, <a class="ul" href="legal.html#privacy">'+c.lp+'</a> '+(ES?'y las':'and the')+' <a class="ul" href="legal.html#rules">'+c.lr+'</a>.</p></div></section></main>'
- +'<footer><div class="w"><span>🐾 Pawlk</span><span><a class="ul" href="legal.html#terms">'+c.lt+'</a> · <a class="ul" href="legal.html#privacy">'+c.lp+'</a> · <a class="ul" href="legal.html#rules">'+c.lr+'</a></span></div></footer></div>'}
+var LCSS=`
+.pwl{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100%}
+.pwl *{box-sizing:border-box}
+.pwl .w{max-width:1120px;margin:0 auto;padding:0 16px}
+@media(min-width:768px){.pwl .w{padding:0 32px}}
+.pwl section{padding:88px 0}
+.pwl section>.w{width:100%}
+@media(max-width:767px){.pwl section{padding:56px 0}}
+.pwl h1{font-size:clamp(2.5rem,6.2vw,4.5rem);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:0 0 20px;text-wrap:balance}
+.pwl h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:0 0 18px;text-wrap:balance}
+.pwl h3{margin:0 0 8px;font-size:1.15rem;line-height:1.25;letter-spacing:-.01em;font-weight:700}
+.pwl p{margin:0 0 16px;font-size:1.0625rem;max-width:36em;color:var(--mut)}
+.pwl .acc{color:var(--pri)}
+.pwl a:focus-visible,.pwl button:focus-visible,.pwl input:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
+.pwl .ul{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .25s}
+.pwl .ul:hover{background-size:100% 1.5px}
+
+/* header */
+.pwl header{position:sticky;top:0;z-index:5;display:block;padding:0;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
+.pwl header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.pwl .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;letter-spacing:-.02em;color:var(--ink)}
+.pwl .logo i{width:30px;height:30px;border-radius:10px;background:var(--pri2);color:#fff;display:inline-grid;place-items:center;font-style:normal;font-size:.95rem;font-weight:800}
+.pwl header .b{padding:9px 18px;font-size:.92rem}
+
+/* buttons: one accent, one shape (pill) */
+.pwl .b{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;border:0;border-radius:999px;padding:15px 26px;font:inherit;font-weight:700;font-size:.97rem;cursor:pointer;text-decoration:none;background:#1f7a41;color:#fff;transition:transform .15s ease,background .2s ease,box-shadow .2s ease;box-shadow:0 10px 24px -12px rgba(31,122,65,.8)}
+.pwl .b:hover{transform:translateY(-1px);background:#196a37}
+.pwl .b:active{transform:scale(.98)}
+.pwl .b.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.pwl .b.alt:hover{box-shadow:inset 0 0 0 1.5px var(--pri)}
+.pwl .row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* hero */
+.pwl .hero{padding:48px 0 80px;min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px);display:flex;align-items:center}
+.pwl .hero .w{display:grid;gap:48px;align-items:center}
+@media(min-width:900px){.pwl .hero .w{grid-template-columns:1.1fr .9fr;gap:72px}}
+.pwl .hero p{font-size:1.1875rem;color:var(--mut)}
+.pwl .stage{position:relative}
+.pwl .fr{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:14px;box-shadow:0 40px 70px -40px rgba(22,48,31,.45)}
+.pwl .tabs{display:flex;gap:4px;background:var(--bg);border-radius:999px;padding:4px;margin-bottom:14px}
+.pwl .tabs span{flex:1;text-align:center;padding:8px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mut)}
+.pwl .tabs span:first-child{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(22,48,31,.12)}
+.pwl .dg{display:grid;gap:10px}
+.pwl .dc{display:grid;grid-template-columns:60px 1fr;gap:14px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:12px}
+.pwl .dc .ph{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;display:grid;place-items:center;font-size:1.5rem;font-weight:800}
+.pwl .dm b{font-size:1rem;color:var(--ink)}
+.pwl .dm small{color:var(--mut);font-size:.875rem}
+.pwl .dm .meta{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.pwl .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--ink);background:var(--soft);border-radius:999px;padding:3px 9px;margin-bottom:8px}
+.pwl .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pwl .prices div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 6px;text-align:center}
+.pwl .prices small{display:block;font-size:11px;color:var(--mut)}
+.pwl .prices b{font-size:.95rem;color:var(--ink)}
+.pwl .prices .sel{background:#1f7a41;border-color:#1f7a41}
+.pwl .prices .sel small,.pwl .prices .sel b{color:#fff}
+
+/* steps */
+.pwl .steps{display:grid;gap:40px}
+@media(min-width:900px){.pwl .steps{grid-template-columns:repeat(3,1fr);gap:48px}}
+.pwl .num{font-size:clamp(3.5rem,8vw,5rem);font-weight:800;line-height:1;letter-spacing:-.05em;color:var(--pri);margin-bottom:14px}
+.pwl .step p{margin:0}
+
+/* price band (single accent, full-bleed) */
+.pwl .price{background:#1f7a41;color:#fff}
+.pwl .price h2{color:#fff}
+.pwl .price p{color:#e6f4ea;margin-bottom:0}
+.pwl .amounts{display:flex;flex-wrap:wrap;gap:12px 40px;margin:8px 0 32px}
+.pwl .amounts div{display:flex;flex-direction:column}
+.pwl .amounts b{font-size:clamp(3.5rem,12vw,7.5rem);font-weight:800;line-height:.95;letter-spacing:-.05em}
+.pwl .amounts small{font-size:1rem;font-weight:600;color:#e6f4ea;margin-top:6px}
+
+/* bento: 4 items, 4 cells */
+.pwl .bento{display:grid;gap:16px}
+@media(min-width:800px){.pwl .bento{grid-template-columns:repeat(3,1fr)}.pwl .bento .k1,.pwl .bento .k4{grid-column:span 2}}
+.pwl .cell{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;min-height:190px;transition:transform .2s ease,box-shadow .2s ease}
+.pwl .cell:hover{transform:translateY(-2px);box-shadow:0 24px 40px -28px rgba(22,48,31,.4)}
+.pwl .cell.k1{background:var(--soft);border-color:var(--soft)}
+.pwl .cell.k2{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pwl .cell.k2 h3{color:var(--bg)}
+.pwl .cell.k2 p{color:var(--bg);opacity:.82}
+.pwl .cell.k4{background:linear-gradient(135deg,var(--card) 0%,var(--soft) 100%)}
+.pwl .cell p{margin:0}
+.pwl .cell.k1 h3{font-size:1.5rem;letter-spacing:-.02em}
+
+/* login */
+.pwl .login .lg{display:grid;gap:32px;align-items:center}
+@media(min-width:900px){.pwl .login .lg{grid-template-columns:1fr 1fr;gap:72px}}
+.pwl .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.pwl .f{display:flex;gap:10px;flex-wrap:wrap}
+.pwl .f .b{flex:1 1 auto}
+.pwl input[type=email]{flex:1 1 220px;min-width:0;padding:15px 20px;border-radius:999px;border:1px solid var(--line);font:inherit;background:var(--bg);color:var(--ink)}
+.pwl input[type=email]::placeholder{color:var(--mut);opacity:1}
+.pwl .msg{font-size:14px;margin:14px 0 0;min-height:1em}
+.pwl .legal{font-size:14px;margin:14px 0 0}
+
+/* footer */
+.pwl footer{padding:32px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.pwl footer .w{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+
+@keyframes pwin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pwl [data-enter]>*{animation:pwin .6s both}
+.pwl [data-enter]>*:nth-child(2){animation-delay:.08s}
+.pwl [data-enter]>*:nth-child(3){animation-delay:.16s}
+.pwl .stage .fr{animation:pwin .7s .2s both}
+@media(prefers-reduced-motion:reduce){.pwl *{animation:none!important;transition:none!important}}
+`;
+function landing(){var c=LP,lbl=[ '10 min','30 min',ES?'1 hora':'1 hour'];
+ var dc=function(n,b,z,p){return '<div class="dc"><div class="ph" aria-hidden="true">'+n.charAt(0)+'</div><div class="dm"><b>'+n+'</b> <small>'+b+'</small><div class="meta">'+z+'</div><span class="tag">'+c.ex+'</span><div class="prices">'+p.map(function(v,i){return '<div'+(i===1?' class="sel"':'')+'><small>'+lbl[i]+'</small><b>'+v+' €</b></div>'}).join('')+'</div></div></div>'};
+ var h1=ES?'Paseos de perros <span class="acc">entre vecinos</span>':'Dog walks <span class="acc">between neighbors</span>';
+ return '<style>'+LCSS+'</style><div class="pwl">'
+ +'<header><div class="w"><span class="logo"><i>P</i>Pawlk</span><a class="b alt" href="#pw-entra">'+c.n+'</a></div></header>'
+ +'<main>'
+ +'<section class="hero"><div class="w"><div data-enter><h1>'+h1+'</h1><p>'+c.p+'</p><div class="row"><a class="b" href="#pw-entra">'+c.b1+'</a><a class="b alt" href="#pw-como">'+c.b2+'</a></div></div>'
+ +'<div class="stage"><div class="fr" aria-hidden="true"><div class="tabs">'+c.tab.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><div class="dg">'+dc('Luna','Labrador','Santa Catalina · 1,7 km',[3,7,12])+dc('Toby','Beagle','Portixol · 2,4 km',[2,5,9])+'</div></div></div>'
+ +'</div></section>'
+ +'<section id="pw-como"><div class="w"><h2>'+c.h2a+'</h2><div class="steps">'+c.s.map(function(x){return '<div class="step"><div class="num">'+x[0]+'</div><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>'}).join('')+'</div></div></section>'
+ +'<section class="price"><div class="w"><h2>'+c.h2b+'</h2><div class="amounts">'+[10,30,60].map(function(n){return '<div><b>'+n+'</b><small>'+c.min+'</small></div>'}).join('')+'</div><p>'+c.pb+'</p></div></section>'
+ +'<section><div class="w"><h2>'+c.h2c+'</h2><div class="bento">'+c.c.map(function(x,i){return '<div class="cell k'+(i+1)+'"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join('')+'</div></div></section>'
+ +'<section id="pw-entra" class="login"><div class="w"><div class="lg"><div><h2>'+c.h2d+'</h2><p>'+c.pd+'</p></div>'
+ +'<div class="card"><div class="f"><input id="pw-em" type="email" autocomplete="email" placeholder="'+T.e+'" aria-label="'+T.e+'"><button class="b" id="pw-go">'+T.b+'</button>'+(C.GOOGLE?'<button class="b alt" id="pw-gg">'+T.g+'</button>':'')+'</div><p class="msg" id="pw-msg"></p>'
+ +'<p class="legal">'+c.legal+' <a class="ul" href="legal.html#terms">'+c.lt+'</a>, <a class="ul" href="legal.html#privacy">'+c.lp+'</a> '+(ES?'y las':'and the')+' <a class="ul" href="legal.html#rules">'+c.lr+'</a>.</p></div>'
+ +'</div></div></section>'
+ +'</main>'
+ +'<footer><div class="w"><span class="logo"><i>P</i>Pawlk</span><span><a class="ul" href="legal.html#terms">'+c.lt+'</a> · <a class="ul" href="legal.html#privacy">'+c.lp+'</a> · <a class="ul" href="legal.html#rules">'+c.lr+'</a></span></div></footer></div>'}
 function login(){ov(landing(),true);
  document.getElementById('pw-go').onclick=function(){var em=document.getElementById('pw-em').value.trim(),m=document.getElementById('pw-msg');if(!em)return;
   sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}}).then(function(r){m.textContent=r.error?T.err+r.error.message:T.sent.replace('{0}',em)})};
