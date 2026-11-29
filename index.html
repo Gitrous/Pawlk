@@ -546,7 +546,7 @@ async function init(){
  db.collection('flags').onSnapshot(s=>{FLG={};s.docs.forEach(x=>FLG[x.id]=x.data().f||{});render()},E);
  db.doc('mod/state').onSnapshot(s=>{MOD={dogs:{},ph:{},users:{},done:{},...(s.exists?s.data():{})};buildDogs();rebuild()},E);
  db.doc(PP+me+'/blocks').onSnapshot(s=>{BL=s.exists?(s.data().ids||[]):[];buildDogs();rebuild()},E);
- db.doc(PP+me+'/wallet').onSnapshot(s=>{WAL={bal:0,tx:[],paid:{},...(s.exists?s.data():{})};render()},E);db.doc(PP+me+'/prefs').onSnapshot(s=>{ME={favs:[],alerts:[],notes:[],favw:[],...(s.exists?s.data():{}),loaded:1};render()},E);
+ db.doc(PP+me+'/wallet').onSnapshot(s=>{WAL={bal:0,tx:[],paid:{},...(s.exists?s.data():{})};render()},E);db.doc(PP+me+'/prefs').onSnapshot(s=>{ME={favs:[],alerts:[],notes:[],favw:[],...(s.exists?s.data():{}),loaded:1};rebuild();render()},E);
  db.collection('pubkeys').onSnapshot(s=>{s.docs.forEach(x=>PUB[x.id]=x.data().k);KEYS={};DC={};rebuild();Object.keys(CHT).forEach(buildMsgs)},E);
  db.collection('dogs').onSnapshot(s=>{DOGM={};s.docs.forEach(x=>DOGM[x.id]=x.data().dogs||{});buildDogs();first=false;loadNames()},E);
  db.collection('offers').onSnapshot(s=>{OFF={};s.docs.forEach(x=>OFF[x.id]=x.data().o||{});offL=true;rebuild()},E);
