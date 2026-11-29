@@ -793,7 +793,7 @@ function pins(){const g=$('#pg'),s=$('#wm');if(!g||!VB)return;const k=VB.w/(s.cl
  if(hasL(ME.loc)){const x=px(ME.loc.lng),y=py(ME.loc.lat);
   if(rad>0)h+=`<ellipse class="rg" cx="${x}" cy="${y}" rx="${rad/(111.32*Math.cos(ME.loc.lat*Math.PI/180))*10}" ry="${rad/110.57*10}"/>`;
   h+=`<g transform="translate(${x} ${y}) scale(${k})"><circle class="me" r="8"/></g>`}
- shown().filter(hasL).forEach(d=>{const x=px(d.lng),y=py(d.lat);h+=`<g style="cursor:pointer" transform="translate(${x} ${y}) scale(${k})" onclick="pinClick('${d.id}')"><circle class="pin" r="15"/><text y="5" style="font-size:15px;stroke:none"></text><text y="31">${esc(d.name)}</text></g>`});
+ shown().filter(hasL).forEach((d,i)=>{const x=px(d.lng),y=py(d.lat),ph=(d.imgs||[])[0],cp='pc'+i;h+=`<g style="cursor:pointer" transform="translate(${x} ${y}) scale(${k})" onclick="pinClick('${d.id}')">${ph?`<clipPath id="${cp}"><circle r="15"/></clipPath><image href="${esc(ph)}" x="-15" y="-15" width="30" height="30" preserveAspectRatio="xMidYMid slice" clip-path="url(#${cp})"/><circle class="pin" r="15" fill="none"/>`:`<circle class="pin" r="15"/>`}<text y="31">${esc(d.name)}</text></g>`});
  g.innerHTML=h}
 function pinClick(id){if(!moved)op(id)}
 function zoomAt(f,cx,cy){const s=$('#wm'),r=s.getBoundingClientRect(),fx=(cx-r.left)/(r.width||1),fy=(cy-r.top)/(r.height||1),w=Math.max(.3,Math.min(WU,VB.w*f)),h=w*aspect();
