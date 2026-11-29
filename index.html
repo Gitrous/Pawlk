@@ -216,7 +216,7 @@ function landing(){var c=LP,lbl=[ '10 min','30 min',ES?'1 hora':'1 hour'];
  var dc=function(n,b,z,p,img,when){return '<div class="dc"><img class="ph" loading="lazy" width="60" height="60" src="'+img+'" alt="'+(ES?'Foto de '+n+', '+b:n+', '+b)+'"><div class="dm"><b>'+n+'</b> <small>'+b+'</small><div class="meta">'+z+'</div><div class="meta">'+when+'</div><span class="tag">'+c.ex+'</span><div class="prices">'+p.map(function(v,i){return '<div'+(i===1?' class="sel"':'')+'><small>'+lbl[i]+'</small><b>'+v+' €</b></div>'}).join('')+'</div></div></div>'};
  var h1=ES?'Paseos de perros <span class="acc">entre vecinos</span>':'Dog walks <span class="acc">between neighbors</span>';
  return '<style>'+LCSS+'</style><div class="pwl">'
- +'<header><div class="w"><span class="logo"><i>P</i>Pawlk</span><div class="hd"><button class="b alt" type="button" onclick="pwSwapLang()" aria-label="'+(ES?'Cambiar a inglés':'Switch to Spanish')+'">'+(ES?'EN':'ES')+'</button><a class="b alt" href="#pw-entra">'+c.n+'</a></div></div></header>'
+ +'<header><div class="w"><span class="logo">🐾 Pawlk</span><div class="hd"><button class="b alt" type="button" onclick="pwSwapLang()" aria-label="'+(ES?'Cambiar a inglés':'Switch to Spanish')+'">'+(ES?'EN':'ES')+'</button><a class="b alt" href="#pw-entra">'+c.n+'</a></div></div></header>'
  +'<main>'
  +'<section class="hero"><div class="w"><div data-enter><h1>'+h1+'</h1><p>'+c.p+'</p><div class="row"><a class="b" href="#pw-entra">'+c.b1+'</a><a class="b alt" href="#pw-como">'+c.b2+'</a></div></div>'
  +'<div class="stage"><div class="fr" aria-hidden="true"><div class="tabs">'+c.tab.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><div class="dg">'+dc('Luna','Labrador','Santa Catalina · 1,7 km',[3,7,12],'https://images.unsplash.com/photo-1593991910463-03658d3de800?fm=jpg&q=80&w=800&auto=format&fit=crop',ES?'Sáb 5 dic · 10:00':'Sat 5 Dec · 10:00')+dc('Toby','Beagle','Portixol · 2,4 km',[2,5,9],'https://images.unsplash.com/photo-1715033801926-929a6c5e457c?fm=jpg&q=80&w=800&auto=format&fit=crop',ES?'Dom 6 dic · 17:30':'Sun 6 Dec · 17:30')+'</div></div></div>'
@@ -234,7 +234,7 @@ function landing(){var c=LP,lbl=[ '10 min','30 min',ES?'1 hora':'1 hour'];
  +'<p class="legal">'+c.legal+' <a class="ul" href="legal.html#terms">'+c.lt+'</a>, <a class="ul" href="legal.html#privacy">'+c.lp+'</a> '+(ES?'y las':'and the')+' <a class="ul" href="legal.html#rules">'+c.lr+'</a>.</p></div>'
  +'</div></div></section>'
  +'</main>'
- +'<footer><div class="w"><span class="logo"><i>P</i>Pawlk</span><span><a class="ul" href="legal.html#terms">'+c.lt+'</a> · <a class="ul" href="legal.html#privacy">'+c.lp+'</a> · <a class="ul" href="legal.html#rules">'+c.lr+'</a></span></div></footer></div>'}
+ +'<footer><div class="w"><span class="logo">🐾 Pawlk</span><span><a class="ul" href="legal.html#terms">'+c.lt+'</a> · <a class="ul" href="legal.html#privacy">'+c.lp+'</a> · <a class="ul" href="legal.html#rules">'+c.lr+'</a></span></div></footer></div>'}
 function login(){ov(landing(),true);
  document.getElementById('pw-go').onclick=function(){var em=document.getElementById('pw-em').value.trim(),m=document.getElementById('pw-msg');if(!em)return;
   sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}}).then(function(r){m.textContent=r.error?T.err+r.error.message:T.sent.replace('{0}',em)})};
