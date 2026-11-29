@@ -112,6 +112,8 @@ var LCSS=`
 .pwl h3{margin:0 0 8px;font-size:1.15rem;line-height:1.25;letter-spacing:-.01em;font-weight:700}
 .pwl p{margin:0 0 16px;font-size:1.0625rem;max-width:36em;color:var(--mut)}
 .pwl .acc{color:var(--pri)}
+.pwl .brand-big{font-size:clamp(3.2rem,11vw,7rem);font-weight:800;line-height:.95;letter-spacing:-.05em;color:var(--pri2);margin:0 0 20px;white-space:nowrap}
+.pwl .brand-big span{font-size:.8em;vertical-align:middle}
 .pwl a:focus-visible,.pwl button:focus-visible,.pwl input:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
 .pwl .ul{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .25s}
 .pwl .ul:hover{background-size:100% 1.5px}
@@ -221,7 +223,7 @@ function landing(){var c=LP,lbl=[ '10 min','30 min',ES?'1 hora':'1 hour'];
  return '<style>'+LCSS+'</style><div class="pwl">'
  +'<header><div class="w"><span class="logo">🐾 Pawlk</span><div class="hd"><button class="b alt" type="button" onclick="pwSwapLang()" aria-label="'+(ES?'Cambiar a inglés':'Switch to Spanish')+'">'+(ES?'EN':'ES')+'</button><a class="b alt" href="#pw-entra">'+c.n+'</a></div></div></header>'
  +'<main>'
- +'<section class="hero"><div class="w"><div data-enter><h1>'+h1+'</h1><p>'+c.p+'</p><div class="row"><a class="b" href="#pw-entra">'+c.b1+'</a><a class="b alt" href="#pw-como">'+c.b2+'</a></div></div>'
+ +'<section class="hero"><div class="w"><div data-enter><div class="brand-big" aria-label="Pawlk"><span aria-hidden="true">🐾</span> Pawlk</div><h1>'+h1+'</h1><p>'+c.p+'</p><div class="row"><a class="b" href="#pw-entra">'+c.b1+'</a><a class="b alt" href="#pw-como">'+c.b2+'</a></div></div>'
  +'<div class="stage"><div class="fr" aria-hidden="true"><div class="tabs">'+c.tab.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><div class="dg">'+dc('Luna','Labrador','Santa Catalina · 1,7 km',[3,7,12],'https://images.unsplash.com/photo-1593991910463-03658d3de800?fm=jpg&q=80&w=800&auto=format&fit=crop',ES?'Sáb 5 dic · 10:00':'Sat 5 Dec · 10:00')+dc('Toby','Beagle','Portixol · 2,4 km',[2,5,9],'https://images.unsplash.com/photo-1715033801926-929a6c5e457c?fm=jpg&q=80&w=800&auto=format&fit=crop',ES?'Dom 6 dic · 17:30':'Sun 6 Dec · 17:30')+'</div></div></div>'
  +'</div></section>'
  +'<section id="pw-como"><div class="w"><h2>'+c.h2a+'</h2><div class="steps">'+c.s.map(function(x){return '<div class="step"><div class="num">'+x[0]+'</div><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>'}).join('')+'</div></div></section>'
