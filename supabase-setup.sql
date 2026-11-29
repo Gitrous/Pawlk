@@ -31,6 +31,8 @@ language sql stable as $$
       then split_part(p,'/',2) = 'users' and split_part(p,'/',3) = auth.uid()::text   -- espacio privado
     when split_part(p,'/',1) in ('flags','consents')
       then split_part(p,'/',2) = auth.uid()::text or public.is_admin()                -- denuncias y consentimientos: solo el autor y el admin
+    when split_part(p,'/',1) = 'payouts'                                                  -- cobros: el paseador (2.º tramo) y el dueño que paga (3.º tramo empieza por su id)
+      then split_part(p,'/',2) = auth.uid()::text or starts_with(split_part(p,'/',3), auth.uid()::text || '_')
     when split_part(p,'/',1) in ('profiles','pubkeys','dogs','offers','answers','chats','reviews','verified','mod')
       then true
     else false end
@@ -42,6 +44,8 @@ language sql stable as $$
   select auth.uid() is not null and case
     when split_part(p,'/',1) = 'data'
       then split_part(p,'/',2) = 'users' and split_part(p,'/',3) = auth.uid()::text
+    when split_part(p,'/',1) = 'payouts'
+      then split_part(p,'/',2) = auth.uid()::text or starts_with(split_part(p,'/',3), auth.uid()::text || '_')
     when split_part(p,'/',1) in ('verified','mod')
       then public.is_admin()
     when split_part(p,'/',1) in ('profiles','pubkeys','dogs','offers','answers','chats','reviews','flags','consents')
