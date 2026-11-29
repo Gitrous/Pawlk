@@ -161,6 +161,10 @@ var LCSS=`
 .pwl .step p{margin:0}
 
 /* price band (single accent, full-bleed) */
+.pwl .photos{padding-top:0}
+.pwl .ph3{display:grid;gap:16px}
+@media(min-width:800px){.pwl .ph3{grid-template-columns:1.4fr 1fr 1fr}}
+.pwl .ph3 img{width:100%;height:100%;min-height:240px;object-fit:cover;border-radius:24px;display:block;background:var(--soft)}
 .pwl .price{background:#1f7a41;color:#fff}
 .pwl .price h2{color:#fff}
 .pwl .price p{color:#e6f4ea;margin-bottom:0}
@@ -214,6 +218,11 @@ function landing(){var c=LP,lbl=[ '10 min','30 min',ES?'1 hora':'1 hour'];
  +'<div class="stage"><div class="fr" aria-hidden="true"><div class="tabs">'+c.tab.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><div class="dg">'+dc('Luna','Labrador','Santa Catalina · 1,7 km',[3,7,12])+dc('Toby','Beagle','Portixol · 2,4 km',[2,5,9])+'</div></div></div>'
  +'</div></section>'
  +'<section id="pw-como"><div class="w"><h2>'+c.h2a+'</h2><div class="steps">'+c.s.map(function(x){return '<div class="step"><div class="num">'+x[0]+'</div><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>'}).join('')+'</div></div></section>'
+ +'<section class="photos"><div class="w"><div class="ph3">'
+ +'<img loading="lazy" width="1200" height="900" src="https://images.unsplash.com/photo-1627921278211-4ad4c6527a7f?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="'+(ES?'Border collie saltando sobre la hierba':'Border collie jumping over grass')+'">'
+ +'<img loading="lazy" width="800" height="600" src="https://images.unsplash.com/photo-1678518943095-0fc0eccf58f7?fm=jpg&q=80&w=800&auto=format&fit=crop" alt="'+(ES?'Perro blanco con correa en una calle de ciudad':'White dog on a leash on a city street')+'">'
+ +'<img loading="lazy" width="800" height="600" src="https://images.unsplash.com/photo-1770118827866-38cc7a771d51?fm=jpg&q=80&w=800&auto=format&fit=crop" alt="'+(ES?'Hombre paseando a su perro junto a casas de ladrillo':'Man walking his dog past brick houses')+'">'
+ +'</div></div></section>'
  +'<section class="price"><div class="w"><h2>'+c.h2b+'</h2><div class="amounts">'+[10,30,60].map(function(n){return '<div><b>'+n+'</b><small>'+c.min+'</small></div>'}).join('')+'</div><p>'+c.pb+'</p></div></section>'
  +'<section><div class="w"><h2>'+c.h2c+'</h2><div class="bento">'+c.c.map(function(x,i){return '<div class="cell k'+(i+1)+'"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join('')+'</div></div></section>'
  +'<section id="pw-entra" class="login"><div class="w"><div class="lg"><div><h2>'+c.h2d+'</h2><p>'+c.pd+'</p></div>'
