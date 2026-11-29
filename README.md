@@ -21,7 +21,7 @@ Acceso por correo (enlace mágico) ya viene activado. Ojo: el envío de correos 
 ## 3. Conectar la web con Supabase
 En **Project Settings → API** copia:
 - **Project URL**
-- **anon public key** (nunca la `service_role`)
+- **Publishable key** (empieza por `sb_publishable_…`; en proyectos antiguos se llama «anon public key»). Nunca pegues una clave `sb_secret_…` ni la `service_role`
 
 Pégalas en `config.js` (puedes editarlo en GitHub: lápiz → *Commit changes*). Son datos públicos por diseño;
 la seguridad está en las reglas de `supabase-setup.sql`.
@@ -43,6 +43,10 @@ fiscalidad, responsabilidad civil y seguro). Cuando los revise, pon `REVIEWED: t
 
 Si ya habías ejecutado `supabase-setup.sql`, **vuelve a ejecutarlo entero** (es seguro repetirlo): añade el registro de
 consentimientos y la función «Borrar mi cuenta».
+
+## Instalar en el móvil (sin APK)
+La web es instalable (PWA). Android/Chrome: menú ⋮ → «Instalar aplicación». iPhone/Safari: Compartir → «Añadir a pantalla de inicio».
+Para un APK real: https://www.pwabuilder.com → pega la dirección de tu web → Android.
 
 ## Qué protege cada cosa
 - Cada persona solo puede escribir en sus propios datos (perros, ofertas, chats, perfil…) — lo impone la base de datos.
