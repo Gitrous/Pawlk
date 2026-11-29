@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pawlk">
-<title>Pawlk – Paseos para tu perro</title>
+<title>Pawlk – Paseos para tu perro / Dog walks for your dog</title>
 <style>
 :root{--bg:#f4faf5;--card:#fff;--ink:#16301f;--mut:#5d7565;--pri:#2e9e55;--pri2:#1f7a41;--soft:#dff3e5;--line:#d3e6d9;--sea:#dcefe6;--land:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a12;--card:#16261c;--ink:#e6f4ea;--mut:#9ab5a2;--pri:#3dbb6a;--pri2:#2e9e55;--soft:#1d3a28;--line:#27402f;--sea:#0b1610;--land:#1d3a28}}
@@ -734,7 +734,7 @@ function favwHtml(){const l=(ME.favw||[]).filter(u=>!BL.includes(u)&&!MOD.users[
  return `<h2 style="margin-top:24px">${t('favw_h')}</h2><p class="sub">${t('favw_s')}</p>`+(l.length?`<div class="grid">${l.map(u=>`<div class="card" style="cursor:default"><div class="info" style="display:flex;gap:10px;align-items:center">${av(u,48)}<div><b>${nm(u)}</b><div>${stt(u)}</div><div>${t('walks_with',reqs.filter(r=>r.ownerId===me&&r.walkerId===u&&r.status==='done').length)}</div></div></div><div style="padding:0 12px 12px;display:flex;gap:6px"><button class="btn" onclick="openInvite('${u}')">${t('inv_btn')}</button><button class="btn alt" onclick="toggleFavW('${u}')">💚</button></div></div>`).join('')}</div>`:`<div class="empty">${t('favw_e')}</div>`)}
 const DEMO_IMG={1:'https://images.unsplash.com/photo-1593991910463-03658d3de800?fm=jpg&q=80&w=800&auto=format&fit=crop',2:'https://images.unsplash.com/photo-1715033801926-929a6c5e457c?fm=jpg&q=80&w=800&auto=format&fit=crop',3:'https://images.unsplash.com/photo-1627921278211-4ad4c6527a7f?fm=jpg&q=80&w=800&auto=format&fit=crop',4:'https://images.unsplash.com/photo-1599314810840-7bd8edb553fa?fm=jpg&q=80&w=800&auto=format&fit=crop'};
 function demoDogs(){const b=hasL(ME.loc)?ME.loc:{lat:39.57,lng:2.65},m=(i,n,br,age,dx,dy,p,gw)=>({id:'demo'+i,demo:true,ownerId:'demo',name:n,breed:br,zone:t('example'),lat:+(b.lat+dy).toFixed(3),lng:+(b.lng+dx).toFixed(3),from:'',to:'',avail:true,booked:false,notes:t('demo_note'),p10:p[0],p30:p[1],p60:p[2],age:String(age),sex:i%2?'m':'f',size:'M',vac:['vac','chip'],tmp:['play'],gw,imgs:[DEMO_IMG[i]],vids:[]});
- return [m(1,'Luna','Labrador',4,.008,.006,[3,7,12],['dogs','kids']),m(2,'Toby','Beagle',2,-.012,.004,[2,5,9],['dogs']),m(3,'Nala','Border Collie',5,.004,-.011,[4,8,14],['dogs','kids','cats']),m(4,'Rocky','Bulldog francés',6,-.006,-.009,[3,6,10],['people'])]}
+ return [m(1,'Luna','Labrador',4,.008,.006,[3,7,12],['dogs','kids']),m(2,'Toby','Beagle',2,-.012,.004,[2,5,9],['dogs']),m(3,'Nala','Border Collie',5,.004,-.011,[4,8,14],['dogs','kids','cats']),m(4,'Rocky',lang==='es'?'Bulldog francés':'French Bulldog',6,-.006,-.009,[3,6,10],['people'])]}
 function chkHtml(){if(ME.hidechk)return '';const p=PR[me]||{},it=[[t('chk_prof'),!!(p.photo&&p.bio),"nav('me')"],[t('chk_dog'),Object.keys(DOGM[me]||{}).length>0,"mf=true;nav('mine')"],[t('chk_loc'),hasL(ME.loc),'myGeo()'],[t('chk_fav'),(ME.favs||[]).length>0,'']];
  if(it.every(x=>x[1]))return '';
  return `<div class="rep"><b>${t('chk_h')} ${it.filter(x=>x[1]).length}/4</b> <a class="pl" style="float:right" onclick="ME.hidechk=1;sp();render()">${t('chk_hide')}</a>${it.map(([l,d,a])=>`<div style="margin-top:6px">${d?'✅':'⬜'} ${a&&!d?`<a class="pl" onclick="${a}">${l}</a>`:l}</div>`).join('')}</div>`}
@@ -785,7 +785,7 @@ function upform(){return `<div class="panel"><div class="row"><label>${t('name')
   <button class="btn" id="pb" onclick="addDog()">${t('pub')}</button> <button class="btn alt" onclick="mf=false;render()">${t('cancel')}</button></div>`}
 function render(){
  const mine=r=>r.ownerId===me||r.walkerId===me,pend=new Set(reqs.filter(r=>(r.ownerId===me&&r.status==='pending')||(r.walkerId===me&&r.status==='invited')).map(r=>r.tk)).size,mi=$('#mi')&&$('#mi').value;
- $('#lg').textContent=lang==='es'?'EN':'ES';
+ $('#lg').textContent=lang==='es'?'EN':'ES';document.title=lang==='es'?'Pawlk – Paseos para tu perro':'Pawlk – Dog walks for your dog';$('#pfb').setAttribute('aria-label',lang==='es'?'Perfil':'Profile');
  $('#bar').innerHTML=[['map','🗺️'],['mine','🐕'],['fav','💚'],['cal','📅'],['nt','🔔']].map(([k,ic])=>{const n=k==='cal'?pend:k==='nt'?ME.notes.length:0;return `<button class="${tab===k?'on':''}" onclick="nav('${k}')"><span>${ic}</span><span>${t(k)}</span>${n?`<span class="badge">${n}</span>`:''}</button>`}).join('');
  document.title=(ME.notes.length?'('+ME.notes.length+') ':'')+'Pawlk';
  const a=$('#app');gate();
